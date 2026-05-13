@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PROK 축구대회 점수판</title>
+  <style>
+    :root{--grass:#0f5f3a;--grass2:#0b4d30;--lime:#b7f05a;--ink:#102018;--muted:#647067;--panel:#fffef8;--shadow:0 18px 55px rgba(8,32,19,.18);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:repeating-linear-gradient(90deg,var(--grass) 0 92px,var(--grass2) 92px 184px);display:grid;place-items:center;padding:24px}.wrap{width:min(980px,100%)}.hero,.card{background:rgba(255,254,248,.96);border:1px solid rgba(255,255,255,.55);border-radius:26px;box-shadow:var(--shadow)}.hero{padding:32px;margin-bottom:16px}.eyebrow{display:inline-flex;border-radius:999px;background:#e6f7d3;color:#234113;padding:7px 12px;font-weight:900;font-size:13px}h1{margin:14px 0 8px;font-size:clamp(32px,6vw,58px);letter-spacing:-.06em;line-height:1.02}.lead{margin:0;color:var(--muted);font-size:17px;line-height:1.65}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:22px;text-decoration:none;color:inherit;transition:.18s transform,.18s box-shadow}.card:hover{transform:translateY(-3px);box-shadow:0 24px 70px rgba(8,32,19,.24)}.badge{display:inline-flex;border-radius:999px;padding:5px 10px;background:#fee2e2;color:#8a231d;font-weight:900;font-size:12px}.badge.ready{background:var(--lime);color:#123019}.card h2{margin:12px 0 7px;font-size:27px}.card p{margin:0;color:var(--muted);line-height:1.55}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{border:1px solid rgba(16,32,24,.12);border-radius:999px;padding:8px 11px;background:white;font-weight:850;font-size:13px}.note{color:rgba(255,255,255,.86);font-size:12px;line-height:1.6;margin:16px 4px}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:24px}.card{padding:19px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">한국기독교장로회 · 시즌형 점수판</span>
+      <h1>PROK 축구대회 점수판</h1>
+      <p class="lead">연도별 대회 기록을 보존하고, 각 시즌의 관람용 페이지와 관리자 입력 화면을 분리해 운영합니다.</p>
+    </section>
+    <section class="grid" aria-label="시즌 선택">
+      <a class="card" href="./2026/">
+        <span class="badge ready">운영 기록</span>
+        <h2>2026 대회</h2>
+        <p>최종 입력 데이터 기준의 읽기 전용 경기 현황, 예선 기록, 최종 순위입니다.</p>
+        <div class="links"><span class="pill">관람용 /2026/</span><span class="pill">관리 /2026/control.html</span></div>
+      </a>
+      <a class="card" href="./2027/">
+        <span class="badge">준비중</span>
+        <h2>2027 대회</h2>
+        <p>다음 시즌을 위한 템플릿입니다. 실제 대진표 확정 후 데이터 파일을 교체합니다.</p>
+        <div class="links"><span class="pill">관람용 /2027/</span><span class="pill">관리 /2027/control.html</span></div>
+      </a>
+    </section>
+    <p class="note">관리 화면은 현재 정적 GitHub Pages 한계상 간단 PIN 게이트만 제공합니다. 실제 비밀번호 기반 저장은 서버형 백엔드 도입 후 적용합니다.</p>
+  </main>
+</body>
+</html>

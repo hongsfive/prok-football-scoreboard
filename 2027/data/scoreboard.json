@@ -1,0 +1,518 @@
+{
+  "teams": {
+    "A": [
+      {
+        "id": "A1",
+        "name": "충북",
+        "note": ""
+      },
+      {
+        "id": "A2",
+        "name": "경기남",
+        "note": ""
+      },
+      {
+        "id": "A3",
+        "name": "대전",
+        "note": ""
+      },
+      {
+        "id": "A4",
+        "name": "군산",
+        "note": ""
+      },
+      {
+        "id": "A5",
+        "name": "전북",
+        "note": ""
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "name": "전북동",
+        "note": ""
+      },
+      {
+        "id": "B2",
+        "name": "충남",
+        "note": ""
+      },
+      {
+        "id": "B3",
+        "name": "익산",
+        "note": ""
+      },
+      {
+        "id": "B4",
+        "name": "경기중부인천연합",
+        "note": ""
+      },
+      {
+        "id": "B5",
+        "name": "경기",
+        "note": ""
+      }
+    ],
+    "C": [
+      {
+        "id": "C1",
+        "name": "광주",
+        "note": ""
+      },
+      {
+        "id": "C2",
+        "name": "광주남",
+        "note": ""
+      },
+      {
+        "id": "C3",
+        "name": "경기북",
+        "note": ""
+      },
+      {
+        "id": "C4",
+        "name": "서울북",
+        "note": ""
+      },
+      {
+        "id": "C5",
+        "name": "경북경남제주강원",
+        "note": ""
+      }
+    ]
+  },
+  "matches": {
+    "A": [
+      {
+        "id": "A-1",
+        "time": "11일 10:00",
+        "home": "A1",
+        "away": "A2",
+        "homeScore": "2",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": "1",
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-2",
+        "time": "11일 13:00",
+        "home": "A3",
+        "away": "A1",
+        "homeScore": "0",
+        "awayScore": "2",
+        "homeYellow": "1",
+        "awayYellow": "1",
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-3",
+        "time": "11일 13:50",
+        "home": "A2",
+        "away": "A4",
+        "homeScore": "0",
+        "awayScore": "2",
+        "homeYellow": "1",
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-4",
+        "time": "11일 14:40",
+        "home": "A5",
+        "away": "A3",
+        "homeScore": "0",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-5",
+        "time": "11일 15:30",
+        "home": "A1",
+        "away": "A4",
+        "homeScore": "4",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-6",
+        "time": "11일 16:20",
+        "home": "A2",
+        "away": "A5",
+        "homeScore": "2",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-7",
+        "time": "11일 17:10",
+        "home": "A3",
+        "away": "A4",
+        "homeScore": "0",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": "1",
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-8",
+        "time": "12일 09:00",
+        "home": "A4",
+        "away": "A5",
+        "homeScore": "4",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-9",
+        "time": "12일 09:50",
+        "home": "A2",
+        "away": "A3",
+        "homeScore": "2",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "A-10",
+        "time": "12일 10:40",
+        "home": "A1",
+        "away": "A5",
+        "homeScore": "2",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      }
+    ],
+    "B": [
+      {
+        "id": "B-1",
+        "time": "11일 10:00",
+        "home": "B1",
+        "away": "B2",
+        "homeScore": "2",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-2",
+        "time": "11일 13:00",
+        "home": "B3",
+        "away": "B1",
+        "homeScore": "1",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-3",
+        "time": "11일 13:50",
+        "home": "B2",
+        "away": "B4",
+        "homeScore": "1",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-4",
+        "time": "11일 14:40",
+        "home": "B5",
+        "away": "B3",
+        "homeScore": "0",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-5",
+        "time": "11일 15:30",
+        "home": "B1",
+        "away": "B4",
+        "homeScore": "1",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-6",
+        "time": "11일 16:20",
+        "home": "B2",
+        "away": "B5",
+        "homeScore": "2",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-7",
+        "time": "11일 17:10",
+        "home": "B3",
+        "away": "B4",
+        "homeScore": "2",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-8",
+        "time": "12일 09:00",
+        "home": "B4",
+        "away": "B5",
+        "homeScore": "1",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-9",
+        "time": "12일 09:50",
+        "home": "B2",
+        "away": "B3",
+        "homeScore": "1",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "B-10",
+        "time": "12일 10:40",
+        "home": "B1",
+        "away": "B5",
+        "homeScore": "3",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      }
+    ],
+    "C": [
+      {
+        "id": "C-1",
+        "time": "11일 10:00",
+        "home": "C1",
+        "away": "C2",
+        "homeScore": "1",
+        "awayScore": "3",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-2",
+        "time": "11일 13:00",
+        "home": "C3",
+        "away": "C1",
+        "homeScore": "2",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-3",
+        "time": "11일 13:50",
+        "home": "C2",
+        "away": "C4",
+        "homeScore": "0",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-4",
+        "time": "11일 14:40",
+        "home": "C5",
+        "away": "C3",
+        "homeScore": "1",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-5",
+        "time": "11일 15:30",
+        "home": "C1",
+        "away": "C4",
+        "homeScore": "0",
+        "awayScore": "6",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-6",
+        "time": "11일 16:20",
+        "home": "C2",
+        "away": "C5",
+        "homeScore": "1",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-7",
+        "time": "11일 17:10",
+        "home": "C3",
+        "away": "C4",
+        "homeScore": "1",
+        "awayScore": "4",
+        "homeYellow": 0,
+        "awayYellow": "1",
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-8",
+        "time": "12일 09:00",
+        "home": "C4",
+        "away": "C5",
+        "homeScore": "6",
+        "awayScore": "1",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-9",
+        "time": "12일 09:50",
+        "home": "C2",
+        "away": "C3",
+        "homeScore": "0",
+        "awayScore": "3",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      },
+      {
+        "id": "C-10",
+        "time": "12일 10:40",
+        "home": "C1",
+        "away": "C5",
+        "homeScore": "4",
+        "awayScore": "2",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0
+      }
+    ]
+  },
+  "updatedAt": "2026-05-12T05:59:43.273Z",
+  "knockouts": {
+    "semifinals": [
+      {
+        "id": "SF-1",
+        "time": "12일 12:30",
+        "label": "준결승 1경기",
+        "homeSlot": {
+          "group": "A",
+          "rank": 1
+        },
+        "awaySlot": {
+          "group": "B",
+          "rank": 2
+        },
+        "homeScore": "6",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0,
+        "homeLabel": "A조 1위 충북",
+        "awayLabel": "B조 2위 익산"
+      },
+      {
+        "id": "SF-2",
+        "time": "12일 12:30",
+        "label": "준결승 2경기",
+        "homeSlot": {
+          "group": "B",
+          "rank": 1
+        },
+        "awaySlot": {
+          "group": "A",
+          "rank": 2
+        },
+        "homeScore": "1",
+        "awayScore": "0",
+        "homeYellow": 0,
+        "awayYellow": 0,
+        "homeRed": 0,
+        "awayRed": 0,
+        "homeLabel": "B조 1위 전북동",
+        "awayLabel": "A조 2위 군산"
+      }
+    ],
+    "final": {
+      "id": "FINAL-1",
+      "time": "12일 13:30",
+      "label": "결승전",
+      "homeScore": "2",
+      "awayScore": "0",
+      "homeYellow": 0,
+      "awayYellow": 0,
+      "homeRed": 0,
+      "awayRed": 0,
+      "homeLabel": "A조 1위 충북",
+      "awayLabel": "B조 1위 전북동"
+    }
+  },
+  "season": {
+    "year": 2027,
+    "status": "template",
+    "note": "2026 대회 구조를 복제한 2027 준비용 템플릿입니다. 실제 대진표 확정 후 교체합니다."
+  }
+}
