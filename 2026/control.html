@@ -41,7 +41,7 @@
       <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="관리 PIN" aria-label="관리 PIN">
       <div class="pin-actions"><button class="btn primary" type="submit">입장</button><a class="btn" href="./">관람용으로 돌아가기</a></div>
       <p id="pinError" class="pin-error"></p>
-      <p class="pin-note">현재 테스트 PIN 기본값은 시즌 연도입니다. 로컬 테스트에서는 <code>localStorage.prok-football-admin-pin</code>으로 바꿀 수 있습니다. 실제 운영 PIN은 공개 코드에 저장하지 않습니다.</p>
+      <p class="pin-note">현재 테스트 PIN 기본값은 시즌 연도입니다. 로컬 테스트에서는 <code>localStorage.prok-football-admin-pin-2026</code>으로 바꿀 수 있습니다. 이 값은 공개 코드용 임시 게이트일 뿐이며 실제 비밀값으로 쓰지 않습니다.</p>
     </form>
   </section>
   <div class="topbar">
@@ -79,7 +79,7 @@
 
       <section id="readonly" class="view">
         <article class="pitch-panel">
-          <div class="readonly-note"><div><span class="badge final">읽기 전용</span> <strong>관람/공유용 화면</strong><div class="hint">입력 버튼 없이 메인 대시보드와 팀별 점수판만 모바일에 맞게 보여줍니다.</div></div><button class="btn" id="readonlyRefreshBtn" type="button">온라인 새로고침</button></div>
+          <div class="readonly-note"><div><span class="badge final">읽기 전용</span> <strong>관람/공유용 화면</strong><div class="hint">입력 버튼 없이 메인 대시보드와 팀별 점수판만 모바일에 맞게 보여줍니다.</div></div><button class="btn" id="readonlyRefreshBtn" type="button">패키지 JSON 새로고침</button></div>
           <div class="score-strip">
             <div class="metric"><b id="metricTeamsRead">0</b><span>등록 팀</span></div><div class="metric"><b id="metricMatchesRead">0</b><span>전체 경기</span></div><div class="metric"><b id="metricDoneRead">0</b><span>입력 완료</span></div>
           </div>
@@ -113,23 +113,19 @@
         <article class="panel">
           <div class="section-head"><div><h2>관리 도구</h2><div class="hint">첫 화면을 가볍게 유지하기 위해 백업/복구/인쇄 기능은 설정 화면으로 분리했습니다.</div></div></div>
           <div class="team-list" style="margin-bottom:12px">
-            <input id="githubToken" type="password" hidden autocomplete="off">
-            <p class="hint">현재 관리 화면은 온라인 기록을 불러와 현장 입력과 JSON 백업/복구를 검증하는 단계입니다. 브라우저에 GitHub 토큰을 입력하는 방식은 제거했습니다. 실제 온라인 저장은 서버형 백엔드 또는 코파/길동 보조 커밋 방식으로 별도 승인 후 연결합니다.</p>
+            <p class="hint">관리 화면은 같은 폴더의 <code>data/scoreboard.json</code>만 읽고, 브라우저 안에서 수정한 내용은 JSON 백업/복구로만 다룹니다. 공개 반영은 별도 검수 후 수동 커밋으로 진행합니다.</p>
           </div>
           <div class="toolbar">
-            <button class="btn primary" id="onlineSaveBtn" type="button">온라인 저장 준비중</button><button class="btn" id="onlineLoadBtn" type="button">온라인 새로고침</button><button class="btn" id="tokenSaveBtn" type="button" style="display:none">토큰 저장</button><button class="btn" id="exportBtn">JSON 백업</button><button class="btn" id="csvBtn">CSV 복사</button><button class="btn warn" id="printBtn">인쇄/PDF</button><button class="btn danger" id="resetBtn">초기화</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn" id="importBtn">JSON 복구</button>
+            <button class="btn primary" id="reloadBtn" type="button">패키지 JSON 새로고침</button><button class="btn" id="exportBtn">JSON 백업</button><button class="btn" id="importBtn">JSON 복구</button><button class="btn" id="csvBtn">CSV 복사</button><button class="btn warn" id="printBtn">인쇄/PDF</button><button class="btn danger" id="resetBtn">패키지 JSON으로 초기화</button><input id="importFile" type="file" accept="application/json" hidden>
           </div>
         </article>
       </section>
     </main>
-    <p class="footer-note">운영 권장: 현 단계에서는 입력 후 JSON 백업을 저장하고, 공개 반영은 코파/길동 보조 커밋 또는 서버형 저장 연결 후 진행합니다.</p>
+    <p class="footer-note">운영 권장: 입력 후 JSON 백업을 보관하고, 공개 반영은 검수 후 별도 커밋으로 진행합니다. 이 PIN 게이트는 정적 페이지용 임시 장치입니다.</p>
   </div>
   <div id="toast" class="toast"></div>
 <script>
-const STORAGE_KEY='prok-football-scoreboard-v3';
-const LEGACY_STORAGE_KEYS=['prok-football-scoreboard-v2'];
-const TOKEN_KEY='prok-football-github-token';
-const ONLINE_FILE={owner:'hongsfive',repo:'prok-football-scoreboard',path:'2026/data/scoreboard.json',branch:'main'};
+const DATA_URL='data/scoreboard.json';
 const groups=['A','B','C'];
 const divisionOneGroups=['A','B'];
 const groupLabel={A:'A조 · 1구장',B:'B조 · 4구장',C:'C조 · 보조축구장'};
@@ -155,7 +151,6 @@ let state=loadState();ensureKnockouts(state);
 function ensureFixtures(target=state){for(const g of groups){const fresh=makeFixtures(g);const old=new Map((target.matches[g]||[]).map(m=>[m.id,m]));target.matches[g]=fresh.map(m=>{const o=old.get(m.id)||{};return{...m,homeScore:o.homeScore??m.homeScore,awayScore:o.awayScore??m.awayScore,homeYellow:o.homeYellow??m.homeYellow,awayYellow:o.awayYellow??m.awayYellow,homeRed:o.homeRed??m.homeRed,awayRed:o.awayRed??m.awayRed}})}}
 function ensureKnockouts(target=state){const oldSemis=new Map(((target.knockouts&&target.knockouts.semifinals)||[]).map(m=>[m.id,m]));const oldFinal=(target.knockouts&&target.knockouts.final)||{};target.knockouts=target.knockouts||{};target.knockouts.semifinals=makeSemifinals().map(m=>{const o=oldSemis.get(m.id)||{};return{...m,homeLabel:slotDisplay(m.homeSlot),awayLabel:slotDisplay(m.awaySlot),homeScore:o.homeScore??m.homeScore,awayScore:o.awayScore??m.awayScore,homeYellow:o.homeYellow??m.homeYellow,awayYellow:o.awayYellow??m.awayYellow,homeRed:o.homeRed??m.homeRed,awayRed:o.awayRed??m.awayRed}});const freshFinal=makeFinal();target.knockouts.final={...freshFinal,homeLabel:semifinalWinnerLabel('SF-1'),awayLabel:semifinalWinnerLabel('SF-2'),homeScore:oldFinal.homeScore??freshFinal.homeScore,awayScore:oldFinal.awayScore??freshFinal.awayScore,homeYellow:oldFinal.homeYellow??freshFinal.homeYellow,awayYellow:oldFinal.awayYellow??freshFinal.awayYellow,homeRed:oldFinal.homeRed??freshFinal.homeRed,awayRed:oldFinal.awayRed??freshFinal.awayRed}}
 function touchState(){state.updatedAt=new Date().toISOString()}
-function clearLocalScoreCache(){[STORAGE_KEY,...LEGACY_STORAGE_KEYS].forEach(k=>localStorage.removeItem(k))}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',1700)}
 function num(v){const n=Number(v);return Number.isFinite(n)?n:0} function isDone(m){return m.homeScore!==''&&m.awayScore!==''&&!Number.isNaN(Number(m.homeScore))&&!Number.isNaN(Number(m.awayScore))}
 function teamObj(id){for(const g of groups){const t=state.teams[g].find(x=>x.id===id);if(t)return t}} function teamName(id){return teamObj(id)?.name||id} function groupOf(id){return id[0]}
@@ -195,13 +190,8 @@ function updateMatch(id,field,value){for(const g of groups){const m=state.matche
 function escapeHtml(str){return String(str??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function escapeAttr(str){return escapeHtml(str).replace(/'/g,'&#39;')}
 function exportJson(){touchState();const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`prok-football-scoreboard-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href)}
 async function copyCsv(){const ranked=rankRows(allRows());const header=['순위','조','팀','경기','승','무','패','득','실','득실','반영승점','원승점','경고','퇴장','승자승'];const body=ranked.map(r=>[r.rank,r.group,r.name,r.played,r.win,r.draw,r.loss,r.gf,r.ga,r.gd,pointDisplay(r),r.points,r.yellow,r.red,r.h2hPoints]);await navigator.clipboard.writeText([header,...body].map(row=>row.join('\t')).join('\n'));toast('1부 통합 순위를 복사했습니다')}
-function token(){return ''}
-function rememberToken(){toast('브라우저 토큰 입력 방식은 제거했습니다')}
-function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
-function unb64(str){const bin=atob(str.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
-async function onlineFetch(method='GET',body=null,auth=false){const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const t=token();if(auth&&t)headers.Authorization=`Bearer ${t}`;if(body){headers['Content-Type']='application/json'}const url=`https://api.github.com/repos/${ONLINE_FILE.owner}/${ONLINE_FILE.repo}/contents/${ONLINE_FILE.path}?ref=${ONLINE_FILE.branch}`;return fetch(url,{method,headers,body:body?JSON.stringify(body):null})}
-async function loadOnline(silent=false){try{const res=await fetch(`data/scoreboard.json?ts=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);state=await res.json();ensureFixtures();ensureKnockouts();render();if(!silent)toast('기록을 새로고침했습니다')}catch(e){if(silent)toast('기록 파일을 불러오지 못해 기본 템플릿으로 시작합니다');else alert(`새로고침 실패: ${e.message}`)}}
-async function saveOnline(){alert('브라우저 GitHub 토큰 저장 방식은 제거했습니다. 온라인 저장은 서버형 백엔드 또는 코파/길동 보조 커밋으로 별도 연결합니다.')}
+async function loadScoreboard(silent=false){try{const res=await fetch(`${DATA_URL}?ts=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);state=await res.json();ensureFixtures();ensureKnockouts();render();if(!silent)toast('패키지 JSON을 불러왔습니다')}catch(e){if(silent)toast('패키지 JSON을 불러오지 못해 기본 템플릿으로 시작합니다');else alert(`JSON 불러오기 실패: ${e.message}`)}}
+function resetToPackaged(){if(confirm('현재 화면의 수정 내용을 버리고 같은 폴더의 data/scoreboard.json 기준으로 되돌릴까요?')){loadScoreboard(false)}}
 function focusNextField(current){const fields=[...document.querySelectorAll('input[data-match][data-field], input[data-knockout][data-field], input[data-team-name], textarea[data-team-note]')].filter(el=>el.offsetParent!==null&&!el.disabled);const i=fields.indexOf(current);if(i>=0&&fields[i+1]){fields[i+1].focus();if(fields[i+1].select)fields[i+1].select();return true}return false}
 document.addEventListener('input',e=>{const tn=e.target.dataset.teamName,mf=e.target.dataset.field,mid=e.target.dataset.match,kid=e.target.dataset.knockout,note=e.target.dataset.teamNote;if(tn){const t=teamObj(tn);if(t)t.name=e.target.value}if(mid&&mf)updateMatch(mid,mf,e.target.value);if(kid&&mf)updateKnockout(kid,mf,e.target.value);if(note){const t=teamObj(note);if(t)t.note=e.target.value}touchState()});
 document.addEventListener('focusin',e=>{if(e.target.matches('input[type="number"]'))setTimeout(()=>e.target.select(),0)});
@@ -209,15 +199,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('in
 document.addEventListener('change',e=>{if(e.target.dataset.teamName||e.target.dataset.field||e.target.dataset.teamNote||e.target.dataset.knockout)render()});
 document.addEventListener('click',e=>{const view=e.target.dataset.view,inputGroup=e.target.dataset.inputGroup;if(view){showView(view)}if(inputGroup){document.querySelectorAll('.input-tab,.input-view').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');document.getElementById(`input-${inputGroup}`).classList.add('active')}});
 function showView(view){document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));document.querySelector(`[data-view="${view}"]`)?.classList.add('active');document.getElementById(view)?.classList.add('active');render()}
-document.getElementById('githubToken').value=localStorage.getItem(TOKEN_KEY)||'';clearLocalScoreCache();document.getElementById('onlineSaveBtn').onclick=saveOnline;document.getElementById('onlineLoadBtn').onclick=()=>loadOnline(false);document.getElementById('readonlyRefreshBtn').onclick=()=>loadOnline(false);document.getElementById('tokenSaveBtn').onclick=rememberToken;document.getElementById('exportBtn').onclick=exportJson;document.getElementById('csvBtn').onclick=copyCsv;document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('resetBtn').onclick=()=>{if(confirm('현재 화면의 팀명/경기 결과를 초기화할까요? 온라인 파일은 온라인 덮어쓰기 저장을 누르기 전까지 바뀌지 않습니다.')){state=loadState();render();toast('현재 화면만 초기화했습니다')}};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{state=JSON.parse(await file.text());ensureFixtures();ensureKnockouts();touchState();render();toast('JSON을 현재 화면에 불러왔습니다. 온라인 반영은 덮어쓰기 저장을 누르세요.')}catch{alert('JSON 파일을 읽지 못했습니다.')}};
+document.getElementById('reloadBtn').onclick=()=>loadScoreboard(false);document.getElementById('readonlyRefreshBtn').onclick=()=>loadScoreboard(false);document.getElementById('exportBtn').onclick=exportJson;document.getElementById('csvBtn').onclick=copyCsv;document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('resetBtn').onclick=resetToPackaged;document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{state=JSON.parse(await file.text());ensureFixtures();ensureKnockouts();touchState();render();toast('JSON 백업을 현재 화면에 적용했습니다')}catch{alert('JSON 파일을 읽지 못했습니다.')}};
 
-const ADMIN_PIN_KEY='prok-football-admin-pin';
+const ADMIN_PIN_KEY='prok-football-admin-pin-2026';
 const DEFAULT_ADMIN_PIN='2026';
+const ADMIN_SESSION_KEY='prok-football-admin-ok-2026';
 function expectedAdminPin(){return localStorage.getItem(ADMIN_PIN_KEY)||DEFAULT_ADMIN_PIN}
-function unlockAdmin(){document.body.classList.remove('admin-locked');sessionStorage.setItem(`prok-football-admin-ok-2026`,'1')}
-function initPinGate(){const form=document.getElementById('pinForm');const input=document.getElementById('pinInput');const err=document.getElementById('pinError');if(sessionStorage.getItem(`prok-football-admin-ok-2026`)==='1'){unlockAdmin();return}form?.addEventListener('submit',e=>{e.preventDefault();if(input.value===expectedAdminPin()){unlockAdmin();toast('관리자 화면을 열었습니다')}else{err.textContent='PIN이 맞지 않습니다';input.select()}})}
+function unlockAdmin(){document.body.classList.remove('admin-locked');sessionStorage.setItem(ADMIN_SESSION_KEY,'1')}
+function initPinGate(){const form=document.getElementById('pinForm');const input=document.getElementById('pinInput');const err=document.getElementById('pinError');if(sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'){unlockAdmin();return}form?.addEventListener('submit',e=>{e.preventDefault();if(input.value===expectedAdminPin()){unlockAdmin();toast('관리자 화면을 열었습니다')}else{err.textContent='PIN이 맞지 않습니다';input.select()}})}
 initPinGate();
-render();const readonlyUrl=new URLSearchParams(location.search).get('view')==='readonly'||location.hash==='#readonly';if(readonlyUrl){document.body.classList.add('readonly-mode');showView('readonly')}loadOnline(true);
+render();const readonlyUrl=new URLSearchParams(location.search).get('view')==='readonly'||location.hash==='#readonly';if(readonlyUrl){document.body.classList.add('readonly-mode');showView('readonly')}loadScoreboard(true);
 </script>
 </body>
 </html>

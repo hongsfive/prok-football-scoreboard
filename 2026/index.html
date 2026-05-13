@@ -104,44 +104,11 @@
         </div>
       </section>
 
-      <section id="inputs" class="view">
-        <article class="pitch-panel"><div class="score-strip"><div class="metric"><b id="metricTeamsInput">0</b><span>등록 팀</span></div><div class="metric"><b id="metricMatchesInput">0</b><span>전체 경기</span></div><div class="metric"><b id="metricDoneInput">0</b><span>입력 완료</span></div></div></article>
-        <article class="panel">
-          <div class="section-head"><div><h2>조별 입력화면</h2><div class="hint">A조/B조/C조 기록자가 각자 자기 조 탭만 열고 입력할 수 있게 분리했습니다.</div></div></div>
-          <div class="input-tabs"><button class="input-tab active" data-input-group="A">A조</button><button class="input-tab" data-input-group="B">B조</button><button class="input-tab" data-input-group="C">C조</button><button class="input-tab" data-input-group="S">결선</button></div>
-          <div id="input-A" class="input-view active"><div id="matches-A" class="match-grid"></div></div>
-          <div id="input-B" class="input-view"><div id="matches-B" class="match-grid"></div></div>
-          <div id="input-C" class="input-view"><div id="matches-C" class="match-grid"></div></div>
-          <div id="input-S" class="input-view"><div id="matches-S" class="match-grid"></div></div>
-        </article>
-      </section>
-
-      <section id="settings" class="view">
-        <div class="grid-3">
-          <article class="panel"><div class="section-head"><div><h2>A조 팀명</h2><div class="hint">이미지 일정 기준</div></div></div><div id="teams-A" class="team-list"></div></article>
-          <article class="panel"><div class="section-head"><div><h2>B조 팀명</h2><div class="hint">이미지 일정 기준</div></div></div><div id="teams-B" class="team-list"></div></article>
-          <article class="panel"><div class="section-head"><div><h2>C조 팀명</h2><div class="hint">2부리그 · 5개 팀</div></div></div><div id="teams-C" class="team-list"></div></article>
-        </div>
-        <article class="panel"><h2>순위 결정 기준</h2><p class="hint">정렬: 반영승점(승점-경고×0.5-퇴장×1) → 골득실차 → 다득점 → 경고 누적 횟수 적은 팀 → 퇴장 적은 팀 → 승자승 → 제비뽑기. 제비뽑기는 앱이 자동 결정하지 않고, 위 기준까지 같으면 공동 순위로 표시해 현장에서 결정할 수 있게 둡니다. A/B조는 1부리그로 통합 비교하고, C조는 2부리그로 별도 계산합니다.</p></article>
-        <article class="panel">
-          <div class="section-head"><div><h2>관리 도구</h2><div class="hint">첫 화면을 가볍게 유지하기 위해 백업/복구/인쇄 기능은 설정 화면으로 분리했습니다.</div></div></div>
-          <div class="team-list" style="margin-bottom:12px">
-            <input id="githubToken" type="password" hidden autocomplete="off">
-            <p class="hint">관람용 페이지는 공개 온라인 JSON을 읽기만 합니다. 입력/저장 기능은 control.html에서 별도로 관리합니다.</p>
-          </div>
-          <div class="toolbar">
-            <button class="btn primary" id="onlineSaveBtn" type="button" style="display:none">저장 비활성</button><button class="btn" id="onlineLoadBtn" type="button">새로고침</button><button class="btn" id="tokenSaveBtn" type="button" style="display:none">토큰 저장</button><button class="btn" id="exportBtn">JSON 백업</button><button class="btn" id="csvBtn">CSV 복사</button><button class="btn warn" id="printBtn">인쇄/PDF</button><button class="btn danger" id="resetBtn">초기화</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn" id="importBtn">JSON 복구</button>
-          </div>
-        </article>
-      </section>
     </main>
   </div>
   <div id="toast" class="toast"></div>
 <script>
-const STORAGE_KEY='prok-football-scoreboard-v3';
-const LEGACY_STORAGE_KEYS=['prok-football-scoreboard-v2'];
-const TOKEN_KEY='prok-football-github-token';
-const ONLINE_FILE={owner:'hongsfive',repo:'prok-football-scoreboard',path:'2026/data/scoreboard.json',branch:'main'};
+const DATA_URL='data/scoreboard.json';
 const groups=['A','B','C'];
 const divisionOneGroups=['A','B'];
 const groupLabel={A:'A조 · 1구장',B:'B조 · 4구장',C:'C조 · 보조축구장'};
@@ -167,7 +134,6 @@ let state=loadState();ensureKnockouts(state);
 function ensureFixtures(target=state){for(const g of groups){const fresh=makeFixtures(g);const old=new Map((target.matches[g]||[]).map(m=>[m.id,m]));target.matches[g]=fresh.map(m=>{const o=old.get(m.id)||{};return{...m,homeScore:o.homeScore??m.homeScore,awayScore:o.awayScore??m.awayScore,homeYellow:o.homeYellow??m.homeYellow,awayYellow:o.awayYellow??m.awayYellow,homeRed:o.homeRed??m.homeRed,awayRed:o.awayRed??m.awayRed}})}}
 function ensureKnockouts(target=state){const oldSemis=new Map(((target.knockouts&&target.knockouts.semifinals)||[]).map(m=>[m.id,m]));const oldFinal=(target.knockouts&&target.knockouts.final)||{};target.knockouts=target.knockouts||{};target.knockouts.semifinals=makeSemifinals().map(m=>{const o=oldSemis.get(m.id)||{};return{...m,homeLabel:slotDisplay(m.homeSlot),awayLabel:slotDisplay(m.awaySlot),homeScore:o.homeScore??m.homeScore,awayScore:o.awayScore??m.awayScore,homeYellow:o.homeYellow??m.homeYellow,awayYellow:o.awayYellow??m.awayYellow,homeRed:o.homeRed??m.homeRed,awayRed:o.awayRed??m.awayRed}});const freshFinal=makeFinal();target.knockouts.final={...freshFinal,homeLabel:semifinalWinnerLabel('SF-1'),awayLabel:semifinalWinnerLabel('SF-2'),homeScore:oldFinal.homeScore??freshFinal.homeScore,awayScore:oldFinal.awayScore??freshFinal.awayScore,homeYellow:oldFinal.homeYellow??freshFinal.homeYellow,awayYellow:oldFinal.awayYellow??freshFinal.awayYellow,homeRed:oldFinal.homeRed??freshFinal.homeRed,awayRed:oldFinal.awayRed??freshFinal.awayRed}}
 function touchState(){state.updatedAt=new Date().toISOString()}
-function clearLocalScoreCache(){[STORAGE_KEY,...LEGACY_STORAGE_KEYS].forEach(k=>localStorage.removeItem(k))}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',1700)}
 function num(v){const n=Number(v);return Number.isFinite(n)?n:0} function isDone(m){return m.homeScore!==''&&m.awayScore!==''&&!Number.isNaN(Number(m.homeScore))&&!Number.isNaN(Number(m.awayScore))}
 function teamObj(id){for(const g of groups){const t=state.teams[g].find(x=>x.id===id);if(t)return t}} function teamName(id){return teamObj(id)?.name||id} function groupOf(id){return id[0]}
@@ -185,10 +151,10 @@ function allRows(){return divisionOneRows()}
 function renderStandingsTable(el,rows,showGroup=false){const ranked=rankRows(rows);el.innerHTML='<thead><tr><th>순위</th>'+(showGroup?'<th>조</th>':'')+'<th class="team-name">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득</th><th>실</th><th>득실</th><th>반영승점</th><th>경고</th><th>퇴장</th><th>승자승</th></tr></thead><tbody>'+ranked.map((r,i)=>`<tr class="rank-${r.rank}"><td><span class="rank-pill">${r.rank}</span></td>${showGroup?`<td>${r.group}</td>`:''}<td class="team-name">${escapeHtml(r.name)}</td><td>${r.played}</td><td>${r.win}</td><td>${r.draw}</td><td>${r.loss}</td><td>${r.gf}</td><td>${r.ga}</td><td>${r.gd}</td><td>${pointDisplay(r)}</td><td>${r.yellow}</td><td>${r.red}</td><td>${r.h2hPoints}</td></tr>`).join('')+'</tbody>'}
 function numberAttrs(label){return `type="number" min="0" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" aria-label="${label}"`}
 function cardValue(v){return num(v)===0?'':String(v)}
-function renderMatches(group){const box=document.getElementById(`matches-${group}`);box.innerHTML=state.matches[group].map((m,i)=>`<div class="match-card"><div class="match-meta"><span class="badge ${group}">${group}조 ${i+1}경기</span><strong>${m.time}</strong><span class="hint">${groupLabel[group]}</span></div><div class="team-side home-side"><label>홈</label><strong>${escapeHtml(teamName(m.home))}</strong></div><div class="scorebox"><input ${numberAttrs('홈 점수')} value="${m.homeScore}" data-match="${m.id}" data-field="homeScore"><span>:</span><input ${numberAttrs('원정 점수')} value="${m.awayScore}" data-match="${m.id}" data-field="awayScore"></div><div class="team-side away-side"><label>원정</label><strong>${escapeHtml(teamName(m.away))}</strong></div><div class="cards"><label>홈 경고<input ${numberAttrs('홈 경고')} placeholder="0" value="${cardValue(m.homeYellow)}" data-match="${m.id}" data-field="homeYellow"></label><label>홈 퇴장<input ${numberAttrs('홈 퇴장')} placeholder="0" value="${cardValue(m.homeRed)}" data-match="${m.id}" data-field="homeRed"></label><label>원정 경고<input ${numberAttrs('원정 경고')} placeholder="0" value="${cardValue(m.awayYellow)}" data-match="${m.id}" data-field="awayYellow"></label><label>원정 퇴장<input ${numberAttrs('원정 퇴장')} placeholder="0" value="${cardValue(m.awayRed)}" data-match="${m.id}" data-field="awayRed"></label></div></div>`).join('')}
+function renderMatches(group){const box=document.getElementById(`matches-${group}`);if(!box)return;box.innerHTML=state.matches[group].map((m,i)=>`<div class="match-card"><div class="match-meta"><span class="badge ${group}">${group}조 ${i+1}경기</span><strong>${m.time}</strong><span class="hint">${groupLabel[group]}</span></div><div class="team-side home-side"><label>홈</label><strong>${escapeHtml(teamName(m.home))}</strong></div><div class="scorebox"><input ${numberAttrs('홈 점수')} value="${m.homeScore}" data-match="${m.id}" data-field="homeScore"><span>:</span><input ${numberAttrs('원정 점수')} value="${m.awayScore}" data-match="${m.id}" data-field="awayScore"></div><div class="team-side away-side"><label>원정</label><strong>${escapeHtml(teamName(m.away))}</strong></div><div class="cards"><label>홈 경고<input ${numberAttrs('홈 경고')} placeholder="0" value="${cardValue(m.homeYellow)}" data-match="${m.id}" data-field="homeYellow"></label><label>홈 퇴장<input ${numberAttrs('홈 퇴장')} placeholder="0" value="${cardValue(m.homeRed)}" data-match="${m.id}" data-field="homeRed"></label><label>원정 경고<input ${numberAttrs('원정 경고')} placeholder="0" value="${cardValue(m.awayYellow)}" data-match="${m.id}" data-field="awayYellow"></label><label>원정 퇴장<input ${numberAttrs('원정 퇴장')} placeholder="0" value="${cardValue(m.awayRed)}" data-match="${m.id}" data-field="awayRed"></label></div></div>`).join('')}
 function teamScoreCardsHtml(includeNote=true){return groups.map(g=>rankRows(standings(g)).map((r,i)=>{const games=state.matches[g].filter(m=>m.home===r.id||m.away===r.id);const next=games.find(m=>!isDone(m));const league=g==='C'?'2부리그':'1부리그';const note=teamObj(r.id)?.note||'';return`<div class="team-card"><div class="team-card-head"><div><span class="badge ${g}">${league} · ${g}조 ${r.rank}위</span><h3>${escapeHtml(r.name)}</h3><div class="hint">${groupLabel[g]}</div></div><span class="rank-pill">${r.rank}</span></div><div class="team-stats"><div class="mini-stat"><b>${pointDisplay(r)}</b><span>반영승점</span></div><div class="mini-stat"><b>${r.yellow}</b><span>경고</span></div><div class="mini-stat"><b>${r.gd}</b><span>득실</span></div><div class="mini-stat"><b>${r.remaining}</b><span>남은 경기</span></div></div><p class="hint">다음: ${next?`${next.time} · ${escapeHtml(teamName(next.home))} vs ${escapeHtml(teamName(next.away))}`:'조별 경기 완료'}</p>${includeNote?`<textarea class="note" data-team-note="${r.id}" placeholder="팀 메모">${escapeHtml(note)}</textarea>`:(note?`<p class="hint">메모: ${escapeHtml(note)}</p>`:'')}</div>`}).join('')).join('')}
 function renderTeamScoreCards(){document.getElementById('teamScoreCards').innerHTML=teamScoreCardsHtml(true);document.getElementById('teamScoreCardsRead').innerHTML=teamScoreCardsHtml(false)}
-function renderTeamInputs(group){document.getElementById(`teams-${group}`).innerHTML=state.teams[group].map(t=>`<label class="team-input"><code>${t.id}</code><input type="text" value="${escapeAttr(t.name)}" data-team-name="${t.id}" aria-label="${t.id} 팀명"></label>`).join('')}
+function renderTeamInputs(group){const box=document.getElementById(`teams-${group}`);if(!box)return;box.innerHTML=state.teams[group].map(t=>`<label class="team-input"><code>${t.id}</code><input type="text" value="${escapeAttr(t.name)}" data-team-name="${t.id}" aria-label="${t.id} 팀명"></label>`).join('')}
 function timeOrder(t){const m=String(t).match(/(\d+)일\s+(\d{1,2}):(\d{2})/);return m?Number(m[1])*1440+Number(m[2])*60+Number(m[3]):999999}
 function nextMatchesHtml(){ensureKnockouts();const upcoming=groups.flatMap(g=>state.matches[g].filter(m=>!isDone(m)).map(m=>({...m,group:g}))).sort((a,b)=>timeOrder(a.time)-timeOrder(b.time)||a.group.localeCompare(b.group)).slice(0,12);const cards=upcoming.map(m=>`<div class="next-card"><span class="badge ${m.group}">${m.group}조</span><div><strong>${escapeHtml(teamName(m.home))} vs ${escapeHtml(teamName(m.away))}</strong><div class="hint">${m.time} · ${groupLabel[m.group]}</div></div><span class="hint">미입력</span></div>`);const finalCards=knockoutMatches().filter(m=>!isDone(m)).map(m=>`<div class="next-card"><span class="badge final">${escapeHtml(m.label)}</span><div><strong>${escapeHtml(m.homeLabel)} vs ${escapeHtml(m.awayLabel)}</strong><div class="hint">${m.time} · 1부리그 결선</div></div><span class="hint">미입력</span></div>`);const html=[...cards,...finalCards].join('');return html||'<div class="next-empty">남은 경기 없음 · 모든 기록이 입력되었습니다.</div>'}
 function renderNextMatches(){const html=nextMatchesHtml();document.getElementById('nextMatches').innerHTML=html;document.getElementById('nextMatchesRead').innerHTML=html}
@@ -213,29 +179,14 @@ function renderMatchResults(){for(const g of groups){const el=document.getElemen
 function render(){ensureFixtures();ensureKnockouts();for(const g of groups){renderTeamInputs(g);renderMatches(g);renderStandingsTable(document.getElementById(`table-${g}`),standings(g));renderStandingsTable(document.getElementById(`table-${g}-read`),standings(g))}renderStandingsTable(document.getElementById('table-all'),allRows(),true);renderStandingsTable(document.getElementById('table-all-read'),allRows(),true);renderReadonlyCards();renderTeamScoreCards();renderNextMatches();renderMatchResults();renderKnockoutCards();renderKnockoutInputs();renderFinalStandings();renderMetrics()}
 function updateMatch(id,field,value){for(const g of groups){const m=state.matches[g].find(x=>x.id===id);if(m){m[field]=value;return}}}
 function escapeHtml(str){return String(str??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function escapeAttr(str){return escapeHtml(str).replace(/'/g,'&#39;')}
-function exportJson(){touchState();const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`prok-football-scoreboard-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href)}
-async function copyCsv(){const ranked=rankRows(allRows());const header=['순위','조','팀','경기','승','무','패','득','실','득실','반영승점','원승점','경고','퇴장','승자승'];const body=ranked.map(r=>[r.rank,r.group,r.name,r.played,r.win,r.draw,r.loss,r.gf,r.ga,r.gd,pointDisplay(r),r.points,r.yellow,r.red,r.h2hPoints]);await navigator.clipboard.writeText([header,...body].map(row=>row.join('\t')).join('\n'));toast('예선 1부 통합 순위를 복사했습니다')}
-function token(){return ''}
-function rememberToken(){toast('관람용 페이지에서는 토큰을 사용하지 않습니다')}
-function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
-function unb64(str){const bin=atob(str.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
-async function onlineFetch(method='GET',body=null,auth=false){const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const t=token();if(auth&&t)headers.Authorization=`Bearer ${t}`;if(body){headers['Content-Type']='application/json'}const url=`https://api.github.com/repos/${ONLINE_FILE.owner}/${ONLINE_FILE.repo}/contents/${ONLINE_FILE.path}?ref=${ONLINE_FILE.branch}`;return fetch(url,{method,headers,body:body?JSON.stringify(body):null})}
-async function loadOnline(silent=false){try{const res=await fetch(`data/scoreboard.json?ts=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);state=await res.json();ensureFixtures();ensureKnockouts();render();if(!silent)toast('기록을 새로고침했습니다')}catch(e){if(silent)toast('기록 파일을 불러오지 못해 기본 템플릿으로 시작합니다');else alert(`새로고침 실패: ${e.message}`)}}
-async function saveOnline(){alert('관람용 페이지에서는 저장할 수 없습니다.')}
-function focusNextField(current){const fields=[...document.querySelectorAll('input[data-match][data-field], input[data-knockout][data-field], input[data-team-name], textarea[data-team-note]')].filter(el=>el.offsetParent!==null&&!el.disabled);const i=fields.indexOf(current);if(i>=0&&fields[i+1]){fields[i+1].focus();if(fields[i+1].select)fields[i+1].select();return true}return false}
-document.addEventListener('input',e=>{const tn=e.target.dataset.teamName,mf=e.target.dataset.field,mid=e.target.dataset.match,kid=e.target.dataset.knockout,note=e.target.dataset.teamNote;if(tn){const t=teamObj(tn);if(t)t.name=e.target.value}if(mid&&mf)updateMatch(mid,mf,e.target.value);if(kid&&mf)updateKnockout(kid,mf,e.target.value);if(note){const t=teamObj(note);if(t)t.note=e.target.value}touchState()});
-document.addEventListener('focusin',e=>{if(e.target.matches('input[type="number"]'))setTimeout(()=>e.target.select(),0)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-match][data-field], input[data-knockout][data-field], input[data-team-name]')){if(focusNextField(e.target))e.preventDefault()}});
-document.addEventListener('change',e=>{if(e.target.dataset.teamName||e.target.dataset.field||e.target.dataset.teamNote||e.target.dataset.knockout)render()});
-document.addEventListener('click',e=>{const view=e.target.dataset.view,inputGroup=e.target.dataset.inputGroup;if(view){showView(view)}if(inputGroup){document.querySelectorAll('.input-tab,.input-view').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');document.getElementById(`input-${inputGroup}`).classList.add('active')}});
-function showView(view){document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));document.querySelector(`[data-view="${view}"]`)?.classList.add('active');document.getElementById(view)?.classList.add('active');render();if(view==='readonly'||view==='matchresults'||view==='finalstandings')autoRefreshOnline()}
-function bindClick(id,handler){const el=document.getElementById(id);if(el)el.onclick=handler}
-document.getElementById('githubToken').value=localStorage.getItem(TOKEN_KEY)||'';clearLocalScoreCache();bindClick('onlineSaveBtn',saveOnline);bindClick('onlineLoadBtn',()=>loadOnline(false));bindClick('tokenSaveBtn',rememberToken);bindClick('exportBtn',exportJson);bindClick('csvBtn',copyCsv);bindClick('printBtn',()=>window.print());bindClick('resetBtn',()=>{if(confirm('현재 화면의 팀명/경기 결과를 초기화할까요? 온라인 파일은 온라인 덮어쓰기 저장을 누르기 전까지 바뀌지 않습니다.')){state=loadState();render();toast('현재 화면만 초기화했습니다')}});bindClick('importBtn',()=>document.getElementById('importFile').click());document.getElementById('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{state=JSON.parse(await file.text());ensureFixtures();ensureKnockouts();touchState();render();toast('JSON을 현재 화면에 불러왔습니다. 온라인 반영은 덮어쓰기 저장을 누르세요.')}catch{alert('JSON 파일을 읽지 못했습니다.')}};
+async function loadScoreboard(silent=false){try{const res=await fetch(`${DATA_URL}?ts=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status}`);state=await res.json();ensureFixtures();ensureKnockouts();render();if(!silent)toast('패키지 JSON을 불러왔습니다')}catch(e){if(silent)toast('패키지 JSON을 불러오지 못해 기본 템플릿으로 시작합니다');else alert(`JSON 불러오기 실패: ${e.message}`)}}
+document.addEventListener('click',e=>{const view=e.target.dataset.view;if(view){showView(view)}});
+function showView(view){document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));document.querySelector(`[data-view="${view}"]`)?.classList.add('active');document.getElementById(view)?.classList.add('active');render();if(view==='readonly'||view==='matchresults'||view==='finalstandings')autoRefreshScoreboard()}
 let lastAutoLoadAt=0;
-function autoRefreshOnline(){const now=Date.now();if(document.visibilityState==='visible'&&now-lastAutoLoadAt>15000){lastAutoLoadAt=now;loadOnline(true)}}
-window.addEventListener('focus',autoRefreshOnline);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefreshOnline()});
-render();document.body.classList.add('readonly-mode');showView('readonly');lastAutoLoadAt=Date.now();loadOnline(true);
+function autoRefreshScoreboard(){const now=Date.now();if(document.visibilityState==='visible'&&now-lastAutoLoadAt>15000){lastAutoLoadAt=now;loadScoreboard(true)}}
+window.addEventListener('focus',autoRefreshScoreboard);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefreshScoreboard()});
+render();document.body.classList.add('readonly-mode');showView('readonly');lastAutoLoadAt=Date.now();loadScoreboard(true);
 </script>
 </body>
 </html>
